@@ -31,8 +31,16 @@ def test_weekly_summary():
     today = date.today()
     hid = client.post("/habits", json={"name": "Walk"}).json()["id"]
     for day in (today, today - timedelta(days=6), today - timedelta(days=7), today + timedelta(days=1)):
-        client.post(f"/habits/{hid}/checkin", json={"day": day.isoformat()})
+        assert client.post(f"/habits/{hid}/checkin", json={"day": day.isoformat()}).status_code == 200
     assert client.get(f"/habits/{hid}/summary").json() == {"count": 2}
 
 def test_summary_unknown():
     assert client.get("/habits/99999/summary").status_code == 404
+
+
+def test_summary_isolated_by_habit():
+    from datetime import date
+    a = client.post("/habits", json={"name": "Walk"}).json()["id"]
+    b = client.post("/habits", json={"name": "Read"}).json()["id"]
+    assert client.post(f"/habits/{b}/checkin", json={"day": date.today().isoformat()}).status_code == 200
+    assert client.get(f"/habits/{a}/summary").json() == {"count": 0}
