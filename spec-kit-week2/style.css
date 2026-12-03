@@ -1,0 +1,5 @@
+body { font-family: system-ui, sans-serif; background: #f2f4f6; color: #222; margin: 0; }
+main { max-width: 600px; margin: 50px auto; padding: 24px; background: white; border-radius: 8px; }
+blockquote { font-size: 1.4rem; margin: 24px 0 8px; }
+button { padding: 9px 15px; cursor: pointer; }
+li { margin: 8px 0; }

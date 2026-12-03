@@ -1,0 +1,5 @@
+PASS: initial quote appears
+PASS: new quote differs
+PASS: add favorite
+PASS: remove favorite
+PASS: favorite persists across simulated reload
