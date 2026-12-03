@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/integration-checks.yml'
       - 'week5-mcp/verify_stdio.py'
+      - 'week3-prompting/**'
   workflow_dispatch:
 permissions:
   contents: read
