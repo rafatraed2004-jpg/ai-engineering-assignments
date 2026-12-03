@@ -10,6 +10,7 @@ Test:
     pytest
 """
 import sqlite3
+from datetime import date
 from contextlib import closing
 from pathlib import Path
 
@@ -59,6 +60,8 @@ class CheckinIn(BaseModel):
 
 @app.post("/habits")
 def create_habit(habit: HabitIn):
+    if not habit.name.strip():
+        raise HTTPException(status_code=422, detail="habit name must not be empty")
     with closing(get_db()) as conn:
         cur = conn.execute("INSERT INTO habits (name) VALUES (?)", (habit.name,))
         conn.commit()
@@ -74,6 +77,12 @@ def list_habits():
 
 @app.post("/habits/{habit_id}/checkin")
 def add_checkin(habit_id: int, checkin: CheckinIn):
+    try:
+        parsed = date.fromisoformat(checkin.day)
+        if parsed.isoformat() != checkin.day:
+            raise ValueError
+    except ValueError:
+        raise HTTPException(status_code=422, detail="day must be YYYY-MM-DD")
     with closing(get_db()) as conn:
         habit = conn.execute("SELECT id FROM habits WHERE id = ?", (habit_id,)).fetchone()
         if habit is None:
