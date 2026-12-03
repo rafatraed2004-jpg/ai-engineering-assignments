@@ -1,0 +1,73 @@
+name: Live lab verification
+on:
+  push:
+    paths:
+      - '.github/workflows/integration-checks.yml'
+      - 'week5-mcp/verify_stdio.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mcp-stdio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r week5-mcp/requirements.txt
+      - run: python week5-mcp/verify_stdio.py
+  prompting:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ollama
+      - name: Install Ollama and load course model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve > /tmp/ollama-lab.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:11434/api/tags; then break; fi
+            sleep 2
+          done
+          ollama pull llama3.1:8b
+      - name: Run unchanged grading checks
+        working-directory: week3-prompting
+        run: |
+          python - <<'PY'
+          import k_shot_prompting, chain_of_thought, tool_calling, rag
+          results = []
+          for task in (k_shot_prompting, chain_of_thought, tool_calling, rag):
+              print("EXERCISE", task.__name__, flush=True)
+              results.append(task.run())
+          assert all(results), results
+          PY
+  semgrep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: scottyUX/Software-engineering-in-the-age-of-ai
+          path: original-course
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install semgrep
+      - name: Compare original and remediated bookstore
+        run: |
+          semgrep scan --config auto --json --output /tmp/before.json original-course/assignments/07-security-in-the-age-of-ai/starter
+          semgrep scan --config auto --json --output /tmp/after.json week7-bookstore
+          python - <<'PY'
+          import json
+          for stage in ("before", "after"):
+              data = json.load(open("/tmp/" + stage + ".json"))
+              print(stage, "findings:", len(data.get("results", [])))
+              for result in data.get("results", []):
+                  print(result["check_id"], result["path"], result["start"]["line"])
+              print("scan errors:", len(data.get("errors", [])))
+          PY
