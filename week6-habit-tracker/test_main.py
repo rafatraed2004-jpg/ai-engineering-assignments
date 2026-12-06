@@ -25,3 +25,22 @@ def test_checkin_flow():
 def test_checkin_unknown_habit_404():
     r = client.post("/habits/99999/checkin", json={"day": "2026-09-22"})
     assert r.status_code == 404
+
+
+def test_blank_name():
+    assert client.post("/habits", json={"name": "  "}).status_code == 422
+
+
+def test_invalid_date():
+    hid = client.post("/habits", json={"name": "Walk"}).json()["id"]
+    assert (
+        client.post(f"/habits/{hid}/checkin", json={"day": "2026-02-30"}).status_code
+        == 422
+    )
+
+
+def test_noncanonical_date():
+    hid = client.post("/habits", json={"name": "Walk"}).json()["id"]
+    r = client.post(f"/habits/{hid}/checkin", json={"day": "2026-W01-1"})
+    assert r.status_code == 422
+    assert r.json()["detail"] == "day must be YYYY-MM-DD"

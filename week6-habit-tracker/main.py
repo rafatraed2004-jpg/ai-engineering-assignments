@@ -9,8 +9,10 @@ Run:
 Test:
     pytest
 """
+
 import sqlite3
 from contextlib import closing
+from datetime import date
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -29,20 +31,16 @@ def get_db() -> sqlite3.Connection:
 
 def init_db() -> None:
     with closing(get_db()) as conn:
-        conn.execute(
-            """CREATE TABLE IF NOT EXISTS habits (
+        conn.execute("""CREATE TABLE IF NOT EXISTS habits (
                 id   INTEGER PRIMARY KEY AUTOINCREMENT,
                 name TEXT NOT NULL
-            )"""
-        )
-        conn.execute(
-            """CREATE TABLE IF NOT EXISTS checkins (
+            )""")
+        conn.execute("""CREATE TABLE IF NOT EXISTS checkins (
                 id       INTEGER PRIMARY KEY AUTOINCREMENT,
                 habit_id INTEGER NOT NULL,
                 day      TEXT NOT NULL,
                 FOREIGN KEY (habit_id) REFERENCES habits (id)
-            )"""
-        )
+            )""")
         conn.commit()
 
 
@@ -59,6 +57,8 @@ class CheckinIn(BaseModel):
 
 @app.post("/habits")
 def create_habit(habit: HabitIn):
+    if not habit.name.strip():
+        raise HTTPException(status_code=422, detail="habit name must not be empty")
     with closing(get_db()) as conn:
         cur = conn.execute("INSERT INTO habits (name) VALUES (?)", (habit.name,))
         conn.commit()
@@ -74,12 +74,21 @@ def list_habits():
 
 @app.post("/habits/{habit_id}/checkin")
 def add_checkin(habit_id: int, checkin: CheckinIn):
+    try:
+        parsed = date.fromisoformat(checkin.day)
+        if parsed.isoformat() != checkin.day:
+            raise ValueError
+    except ValueError:
+        raise HTTPException(status_code=422, detail="day must be YYYY-MM-DD")
     with closing(get_db()) as conn:
-        habit = conn.execute("SELECT id FROM habits WHERE id = ?", (habit_id,)).fetchone()
+        habit = conn.execute(
+            "SELECT id FROM habits WHERE id = ?", (habit_id,)
+        ).fetchone()
         if habit is None:
             raise HTTPException(status_code=404, detail="unknown habit")
         conn.execute(
-            "INSERT INTO checkins (habit_id, day) VALUES (?, ?)", (habit_id, checkin.day)
+            "INSERT INTO checkins (habit_id, day) VALUES (?, ?)",
+            (habit_id, checkin.day),
         )
         conn.commit()
     return {"habit_id": habit_id, "day": checkin.day}
