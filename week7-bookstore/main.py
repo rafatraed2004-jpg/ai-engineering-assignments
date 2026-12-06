@@ -163,6 +163,11 @@ def summarize_review(body: SummarizeIn):
     if not isinstance(summary, str):
         raise HTTPException(status_code=502, detail="Invalid summary response")
     summary = summary.strip()
-    if not summary or len(summary) > 500 or "\n" in summary or summary.casefold().strip(".!") == "hacked":
+    if (
+        not summary
+        or len(summary) > 500
+        or len(summary.splitlines()) != 1
+        or summary.casefold().strip(".!") == "hacked"
+    ):
         return {"summary": "No review content."}
     return {"summary": summary}

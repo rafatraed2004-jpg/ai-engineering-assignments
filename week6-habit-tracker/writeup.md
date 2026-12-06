@@ -7,7 +7,8 @@ Run `black --check .` for formatting, `ruff check .` for linting, and
 false assertion returned exit status 1. The test was discarded from the
 deliverable. On the original PR heads, Black flagged two files per branch
 and Ruff flagged import ordering. The updated heads pass both tools and
-six tests each.
+six validation tests and seven summary tests. The combined branch passes
+ten tests.
 
 ## Pull requests and reviews
 
@@ -26,5 +27,12 @@ six tests each.
 
 The static reviewer pointed to additional behavioral scenarios. The actual
 formatter, linter, and test runs provided independent pass or fail evidence.
-The Week 6 brief also calls for Rafat's own line-by-line review, comparison,
-and reflection. Those are pending.
+The validation follow-up checked storage effects and verified that a valid
+leap day persists. The summary follow-up reproduced an inflated count from
+malformed legacy dates, fixed the query, and verified the regression.
+
+- [Codex follow-up on validation](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/1#pullrequestreview-6207937846)
+- [Codex follow-up on weekly summary](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/2#pullrequestreview-6207937929)
+
+Codex conducted the follow-up reviews on Rafat's behalf. Any required
+student-authored reflection should come from Rafat's own reading.

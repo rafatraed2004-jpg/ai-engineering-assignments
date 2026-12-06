@@ -32,8 +32,10 @@ minimum, and reran the scans and tests.
 Review text is passed in a JSON field apart from the model's system message.
 The endpoint enforces an input length, checks the model response type, and
 returns bounded plain text or a neutral response. A normal review and an
-invalid response type were verified with mocked model calls. The tests
-verify handling at the application boundary. They provide no evidence that
+invalid response type were verified with mocked model calls. Follow-up
+checks covered empty, oversized, and multiline text plus an upstream
+timeout. All ten tests passed. They verify handling at the application
+boundary. They provide no evidence that
 a live model resists prompt injection. The requested live attack demonstration
 remains outstanding.
 

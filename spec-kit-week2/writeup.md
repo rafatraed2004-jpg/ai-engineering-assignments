@@ -24,7 +24,9 @@ valid IDs and renders the in-memory favorites even if saving throws.
 The generated Spec Kit prerequisite check found the feature and its design
 artifacts. The seven automated checks in `test-results.txt` cover all five
 functional requirements. **Converged** in the Codex review of the targets
-in the table. The checks simulate the DOM and storage in Node.
+in the table. The Node checks simulate the DOM and storage. A headless
+Chromium walkthrough also verified new quotes, favoriting, removal, and
+reload persistence over local HTTP.
 
 ## Reflection notes from the Codex run
 

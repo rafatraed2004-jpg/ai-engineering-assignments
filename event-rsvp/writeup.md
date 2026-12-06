@@ -25,7 +25,9 @@ implementation, and the course's Bolt export step is pending.
 
 The two added tests failed on the initial generated code and passed after
 the fixes. The seven-test suite covers persistence, CRUD, validation, and
-capacity under concurrent requests.
+capacity under concurrent requests. A headless Chromium walkthrough also
+verified creation, yes/no RSVP, full-capacity rejection, editing, and
+deletion using the rendered forms.
 
 ## Reflection notes from the Codex run
 
