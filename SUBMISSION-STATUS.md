@@ -1,18 +1,42 @@
 # Submission status
 
-Week 1 PR: https://github.com/scottyUX/Software-engineering-in-the-age-of-ai/pull/331
+This branch records Codex-assisted work. Use each course brief and your
+course portal to verify submission. Publishing a GitHub branch does not
+record a submission in the portal.
 
-## Verified test runs
-- Week 2: 5 simulated Node functionality checks.
-- Week 4: 5 pytest tests.
-- Week 5: 2 pytest tests (mocked upstream data).
-- Week 6 baseline: 3 pytest tests.
-- Week 7: 4 pytest tests (non-LLM paths).
-- Week 8: 6 pytest tests.
-- Main CI: https://github.com/rafatraed2004-jpg/ai-engineering-assignments/actions/runs/47049631712
-- Week 6 validation feature: 6 passed, https://github.com/rafatraed2004-jpg/ai-engineering-assignments/actions/runs/47049794981
-- Week 6 summary feature: 6 passed, https://github.com/rafatraed2004-jpg/ai-engineering-assignments/actions/runs/47049800345
-- Week 6 AI-assisted static reviews are visible on PRs #1 and #2; review feedback was addressed with additional tests. Student manual review still required.
+| Assignment | Evidence and status |
+| --- | --- |
+| Week 1 environment | [Course PR #331](https://github.com/scottyUX/Software-engineering-in-the-age-of-ai/pull/331) is open. |
+| Week 2 Spec Kit | [Page, artifacts, and convergence review](spec-kit-week2/writeup.md). Seven Node checks and a headless Chromium walkthrough passed. |
+| Week 3 prompting | [Prompts and model results](week3-prompting/writeup.md). The course [Ollama CI job](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/actions/runs/47053659452/job/144071568447) also passed. |
+| Week 3 Gemini CLI | [Source notes and baseline](week3-gemini-notes.md) and [draft fork branch](https://github.com/rafatraed2004-jpg/Software-engineering-in-the-age-of-ai/tree/week3-rafatraed2004-jpg/assignments/03-anatomy-of-coding-agents/gemini-cli-dissection/work). The pinned Gemini CLI session, telemetry, and course PR require an authorized Gemini API key. The brief calls for submitting that PR link in Canvas. |
+| Week 4 codebase structure | [Link-shortener feature and verification](week4-link-shortener/writeup.md). Six tests passed, including upgrade of an existing SQLite database. |
+| Week 5 MCP | [Writeup and agent tool transcript](week5-mcp/writeup.md). Two unit tests and two live tool calls passed. |
+| Week 6 code review | [Writeup](week6-habit-tracker/writeup.md), [validation PR](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/1), [summary PR](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/2). Codex posted both follow-up reviews on Rafat's behalf. Format and lint passed, along with six validation tests, seven summary tests, and ten tests on the combined branch. |
+| Week 7 defensive security | [Scan comparison and verification](week7-bookstore/writeup.md). The rerun reported zero static findings, the targeted dependency audit was clean, and ten defensive tests passed. The live attack demonstration remains outstanding. |
+| Week 8 orchestration | [Concurrent worktree and critic evidence](week8-recipe-box/writeup.md). The finished coursework integration passed 29 tests. |
+| Week 9 software factory | [Event RSVP implementation and critique](event-rsvp/writeup.md). Seven tests and a headless Chromium walkthrough passed. An authorized Bolt session is needed for the required Bolt export. |
+| Week 10 model gateway | [Local model routing, fallback, and benchmark](week10-gateway/writeup.md). Run instructions and per-request CSV are in the project directory. |
 
-## Pending process evidence
-Spec Kit convergence, Gemini CLI actual telemetry, student-driven MCP/agent session, generator–critic and genuine worktree concurrency, prompt-injection demonstration, and course portal submission remain incomplete. Live verification workflow is configured for Ollama, MCP STDIO and Semgrep; consult Actions for actual results. The code and drafts were AI-assisted. Passing tests do not establish completion of the required student process.
+## Continue on December 7
+
+1. **Week 3 Gemini lab.** Sign in to [Google AI Studio](https://aistudio.google.com/apikey)
+   and make an authorized Gemini API key available through a secure environment
+   or local terminal. Keep the key out of chat, GitHub, and course files.
+   The fork checkout is ready with Gemini CLI 0.64.0 and the expected baseline
+   of 12 passing and two failing tests. The remaining work is the pinned model
+   session, redacted evidence, and instructor-facing PR. [Gemini brief](https://github.com/scottyUX/Software-engineering-in-the-age-of-ai/blob/main/assignments/03-anatomy-of-coding-agents/gemini-cli-dissection/assignment.md)
+2. **Week 9 Bolt.** Sign in to [Bolt](https://bolt.new/) to generate the app from
+   the course starter prompt. The exported project then needs a run and two
+   genuine findings and fixes. The existing RSVP tests cover CRUD, validation,
+   persistence, and the last available seat. [Starter prompt](https://github.com/scottyUX/Software-engineering-in-the-age-of-ai/blob/main/assignments/09-software-factory-and-the-future/starter/PROMPT.md)
+3. **Week 6 review.** Both reviews are posted and attributed to Codex. If the
+   instructor requires your personal observations, read the reviews and add
+   what you agree with or would change. [Validation review](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/1#pullrequestreview-6207937846) · [Summary review](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/2#pullrequestreview-6207937929)
+4. **Course submission.** The Gemini brief names Canvas. Since Canvas access
+   is unavailable, confirm the required submission channel with the instructor.
+   The Week 1 course PR remains open. The remaining GitHub work is in
+   [coursework PR #3](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/3).
+
+The Week 7 writeup records the verified defenses and the outstanding live
+attack demonstration. Course portal submissions and grades are unverified.

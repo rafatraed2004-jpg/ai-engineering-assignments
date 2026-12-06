@@ -7,8 +7,12 @@ const quotes = [
 let favorites = [];
 try {
   const saved = JSON.parse(localStorage.getItem('favoriteQuotes') || '[]');
-  if (Array.isArray(saved)) favorites = saved.filter(i => Number.isInteger(i) && quotes[i]);
-} catch { /* start with no favorites */ }
+  if (Array.isArray(saved)) {
+    favorites = [...new Set(saved.filter(i => Number.isInteger(i) && quotes[i]))];
+  }
+} catch {
+  // Start with no favorites when saved data is unavailable or invalid.
+}
 let current = Math.floor(Math.random() * quotes.length);
 const button = document.querySelector('#favorite');
 function render() {
@@ -31,7 +35,11 @@ document.querySelector('#next').onclick = () => {
 };
 button.onclick = () => {
   favorites = favorites.includes(current) ? favorites.filter(i => i !== current) : [...favorites, current];
-  localStorage.setItem('favoriteQuotes', JSON.stringify(favorites));
+  try {
+    localStorage.setItem('favoriteQuotes', JSON.stringify(favorites));
+  } catch {
+    // Keep the current page's favorites when the browser denies storage.
+  }
   render();
 };
 render();

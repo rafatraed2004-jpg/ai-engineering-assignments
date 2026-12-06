@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }} · Event RSVP{% endblock %}
+{% block body %}
+<h1>{{ event.title }}</h1>
+<p><time datetime="{{ event.starts_at }}">{{ event.starts_at | replace('T', ' at ') }}</time> · {{ event.location }}</p>
+<p class="description">{{ event.description }}</p>
+<p><strong>{{ event.attending }} / {{ event.capacity }} attending</strong>{% if event.attending >= event.capacity %} · Event full{% endif %}</p>
+<section>
+  <h2>RSVP</h2>
+  {% set form = form | default({}) %}
+  <form method="post" action="{{ url_for('rsvp', event_id=event.id) }}">
+    <label>Name <input name="name" value="{{ form.name }}" maxlength="120" autocomplete="name" required></label>
+    <label>Email <input name="email" type="email" value="{{ form.email }}" autocomplete="email" required></label>
+    <label>Will you attend?
+      <select name="status" required>
+        <option value="yes">Yes</option>
+        <option value="no"{% if form.status == 'no' %} selected{% endif %}>No</option>
+      </select>
+    </label>
+    <button>Save RSVP</button>
+  </form>
+</section>
+<p><a href="{{ url_for('event_form', event_id=event.id) }}">Edit event</a></p>
+<form method="post" action="{{ url_for('delete', event_id=event.id) }}" onsubmit="return confirm('Delete this event and its RSVPs?')">
+  <button class="danger">Delete event</button>
+</form>
+{% endblock %}

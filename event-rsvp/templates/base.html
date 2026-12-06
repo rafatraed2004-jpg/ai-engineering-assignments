@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Event RSVP{% endblock %}</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; background: #f6f5ef; color: #142e21; }
+    body { margin: 0; }
+    header, main { max-width: 46rem; margin: auto; padding: 1.25rem; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid #c7d2c9; }
+    h1 { font-size: clamp(2rem, 6vw, 3.25rem); letter-spacing: -.05em; margin: 1rem 0; }
+    a { color: #175c38; text-underline-offset: .18em; }
+    article, section { background: #fff; border: 1px solid #c7d2c9; border-radius: 1rem; padding: 1.25rem; margin: 1rem 0; }
+    .items { list-style: none; padding: 0; }
+    form { display: grid; gap: .85rem; }
+    label { display: grid; gap: .35rem; }
+    input, textarea, select, button { font: inherit; padding: .6rem; border: 1px solid #6a8172; border-radius: .4rem; }
+    button { justify-self: start; cursor: pointer; background: #185636; color: #fff; font-weight: 600; }
+    .danger { color: #9c2930; background: #fff; }
+    .notice { border-left: .25rem solid currentColor; padding: .5rem .8rem; }
+    .description { white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+<header><a href="{{ url_for('index') }}">Event RSVP</a><a href="{{ url_for('event_form') }}">Create event</a></header>
+<main>
+{% for message in get_flashed_messages() %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+{% if error %}<p class="notice danger" role="alert">{{ error }}</p>{% endif %}
+{% block body %}{% endblock %}
+</main>
+</body>
+</html>
