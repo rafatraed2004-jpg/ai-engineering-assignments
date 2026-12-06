@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Events</h1>
+<ul class="items">
+{% for event in events %}
+<li><article>
+  <h2><a href="{{ url_for('detail', event_id=event.id) }}">{{ event.title }}</a></h2>
+  <p><time datetime="{{ event.starts_at }}">{{ event.starts_at | replace('T', ' at ') }}</time> · {{ event.location }}</p>
+  <p>{{ event.attending }} / {{ event.capacity }} attending</p>
+</article></li>
+{% else %}
+<li>No events yet.</li>
+{% endfor %}
+</ul>
+{% endblock %}

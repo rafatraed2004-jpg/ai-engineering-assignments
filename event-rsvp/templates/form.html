@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ 'Edit event' if editing else 'Create event' }}</h1>
+<section>
+<form method="post">
+  <label>Title <input name="title" value="{{ event.title }}" maxlength="120" required></label>
+  <label>Description <textarea name="description" maxlength="2000" rows="4">{{ event.description }}</textarea></label>
+  <label>Date and time <input type="datetime-local" name="starts_at" value="{{ event.starts_at }}" required></label>
+  <label>Location <input name="location" value="{{ event.location }}" maxlength="160" required></label>
+  <label>Capacity <input type="number" name="capacity" value="{{ event.capacity }}" min="1" max="100000" required></label>
+  <button>Save event</button>
+</form>
+</section>
+{% endblock %}
