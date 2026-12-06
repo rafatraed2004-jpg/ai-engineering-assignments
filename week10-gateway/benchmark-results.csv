@@ -1,0 +1,92 @@
+task,index,input,expected,text,primary,model,seconds,cost_usd,primary_failure
+easy,1,The product exceeded every expectation.,positive,positive,openai/qwen2.5-0.5b,openai/qwen2.5-0.5b,0.31007077399999616,0.0,
+easy,2,It broke immediately and support refused to help.,negative,negative,openai/qwen2.5-0.5b,openai/qwen2.5-0.5b,0.17751155300015853,0.0,
+easy,3,The item weighs three kilograms.,neutral,neutral,openai/qwen2.5-0.5b,openai/qwen2.5-0.5b,0.16378247100010412,0.0,
+easy,4,I loved the clear instructions and fast delivery.,positive,positive,openai/qwen2.5-0.5b,openai/qwen2.5-0.5b,0.18554755300010584,0.0,
+easy,5,Worst purchase I have made this year.,negative,negative,openai/qwen2.5-0.5b,openai/qwen2.5-0.5b,0.22043476799990458,0.0,
+easy,6,It is available in black and gray.,neutral,neutral,openai/qwen2.5-0.5b,openai/qwen2.5-0.5b,0.16866045699998722,0.0,
+easy,7,I would buy this again without hesitation.,positive,positive,openai/qwen2.5-0.5b,openai/qwen2.5-0.5b,0.1724654140000439,0.0,
+easy,8,It arrived damaged and unusable.,negative,negative,openai/qwen2.5-0.5b,openai/qwen2.5-0.5b,0.1500895879999007,0.0,
+easy,9,The box contains one cable and a manual.,neutral,neutral,openai/qwen2.5-0.5b,openai/qwen2.5-0.5b,0.1668372259998705,0.0,
+easy,10,This works perfectly and feels great.,positive,positive,openai/qwen2.5-0.5b,openai/qwen2.5-0.5b,0.1710644150000462,0.0,
+hard,1,def avg(xs): return sum(xs) / len(xs),Handle empty input before dividing.,"**Bug Description:** The function will raise a ZeroDivisionError when the input list 'xs' is empty.
+
+**Fix:** Add a check to ensure the list is not empty before attempting to calculate the average.
+
+```python
+def avg(xs):
+    if len(xs) == 0:
+        return None  # or any other default value
+    return sum(xs) / len(xs)
+```",openai/llama3.1:8b,openai/llama3.1:8b,23.368654883999852,0.0,
+hard,2,"def add(x, items=[]):
+    items.append(x)
+    return items",Avoid the shared mutable default.,"**Bug Description:** The bug is that the function `add` modifies the global list `items` instead of creating a new list for each function call.
+
+**Fix:** Change the function to use a default argument with `None` and initialize the list inside the function, like this:
+
+```python
+def add(x, items=None):
+    if items is None:
+        items = []
+    items.append(x)
+    return items
+```
+
+This way, a new list is created for each function call, and the function behaves as expected.",openai/llama3.1:8b,openai/llama3.1:8b,27.342504483999846,0.0,
+hard,3,for i in range(len(xs) + 1): print(xs[i]),Avoid the index equal to the length.,"**Bug Description:** The bug is an ""IndexError: list index out of range"" caused by trying to access an index that is equal to the length of the list.
+
+**Fix:** Change the range to `range(len(xs))` to prevent accessing an index that is out of range.",openai/llama3.1:8b,openai/llama3.1:8b,23.36448558699999,0.0,
+hard,4,"a, b = 1, 2
+a = b
+b = a",Swap with simultaneous assignment.,"**Bug Description:** The bug is a ""variable swap"" issue where the values of `a` and `b` are swapped unexpectedly.
+
+**Fix:** Replace the last two lines with `a, b = b, a` to correctly swap the values of `a` and `b`.",openai/llama3.1:8b,openai/llama3.1:8b,19.555120765999845,0.0,
+hard,5,"def lookup(data, key): return data[key]",Handle absent keys explicitly.,"**Bug Description:** The function does not handle the case when the key is not present in the data dictionary, resulting in a KeyError.
+
+**Fix:** Add a try-except block to handle the KeyError and return a default value or raise a custom exception.
+
+```python
+def lookup(data, key):
+    try:
+        return data[key]
+    except KeyError:
+        return None  # or raise a custom exception
+```",openai/llama3.1:8b,openai/llama3.1:8b,22.07372810800007,0.0,
+hard,6,def squares(n): return [x ^ 2 for x in range(n)],"Use exponentiation, not XOR.","**Bug Description:** The bug is that the function `squares(n)` is supposed to return a list of squares of numbers from 0 to `n-1`, but it uses the bitwise XOR operator (`^`) instead of the exponentiation operator (`**`).
+
+**Fix:** Replace `x ^ 2` with `x ** 2` in the list comprehension.",openai/llama3.1:8b,openai/llama3.1:8b,26.609424620000027,0.0,
+hard,7,"xs = [1, 2, 2, 3]
+for x in xs:
+    if x == 2: xs.remove(x)",Do not remove from the list being iterated.,"**Bug Description:** The bug is that modifying a list while iterating over it can lead to unpredictable behavior and potentially skip elements.
+
+**Fix:** Use a list comprehension to create a new list without the unwanted elements, or use a while loop to safely remove elements from the list.
+
+Here's an example of the fix using a list comprehension:
+
+```python
+xs = [1, 2, 2, 3]
+xs = [x for x in xs if x != 2]
+```",openai/llama3.1:8b,openai/llama3.1:8b,26.541795564999802,0.0,
+hard,8,"def multiply(a, b):
+    result = a * b",Return the result.,"**Bug Description:** The function `multiply` does not handle cases where the inputs are not numbers, resulting in a TypeError.
+
+**Fix:** Add input validation to ensure both inputs are numbers, for example: `if not isinstance(a, (int, float)) or not isinstance(b, (int, float)): raise TypeError(""Inputs must be numbers"")`.",openai/llama3.1:8b,openai/llama3.1:8b,19.73180728500006,0.0,
+hard,9,"def joined(xs): return ','.join(xs)
+joined([1, 2])",Convert integers to strings.,"The bug is that the function `joined` is trying to join integers with a comma, which will result in a TypeError.
+
+The fix is to convert the integers to strings before joining them, like this: `def joined(xs): return ','.join(map(str, xs))`.",openai/llama3.1:8b,openai/llama3.1:8b,14.693083291999983,0.0,
+hard,10,"def total(raw): return int(raw)
+total('n/a')",Handle invalid integer input.,"**Bug Description:** The bug occurs when trying to convert a non-numeric string ('n/a') to an integer.
+
+**Fix:** Replace `int(raw)` with `raw if raw != 'n/a' else None` to handle non-numeric strings.",openai/llama3.1:8b,openai/llama3.1:8b,13.418843160000051,0.0,
+strong-baseline,1,The product exceeded every expectation.,positive,Positive,openai/llama3.1:8b,openai/llama3.1:8b,3.8752229439999155,0.0,
+strong-baseline,2,It broke immediately and support refused to help.,negative,Negative,openai/llama3.1:8b,openai/llama3.1:8b,2.087751828999899,0.0,
+strong-baseline,3,The item weighs three kilograms.,neutral,Neutral,openai/llama3.1:8b,openai/llama3.1:8b,1.6766746270000112,0.0,
+strong-baseline,4,I loved the clear instructions and fast delivery.,positive,Positive,openai/llama3.1:8b,openai/llama3.1:8b,2.178906305999817,0.0,
+strong-baseline,5,Worst purchase I have made this year.,negative,Negative.,openai/llama3.1:8b,openai/llama3.1:8b,2.058486830999982,0.0,
+strong-baseline,6,It is available in black and gray.,neutral,Neutral,openai/llama3.1:8b,openai/llama3.1:8b,1.9345972799999345,0.0,
+strong-baseline,7,I would buy this again without hesitation.,positive,Positive,openai/llama3.1:8b,openai/llama3.1:8b,1.943869439000082,0.0,
+strong-baseline,8,It arrived damaged and unusable.,negative,Negative,openai/llama3.1:8b,openai/llama3.1:8b,1.9419564219999756,0.0,
+strong-baseline,9,The box contains one cable and a manual.,neutral,Negative,openai/llama3.1:8b,openai/llama3.1:8b,2.4108863860001293,0.0,
+strong-baseline,10,This works perfectly and feels great.,positive,Positive,openai/llama3.1:8b,openai/llama3.1:8b,1.9052431279999382,0.0,
