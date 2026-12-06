@@ -26,13 +26,26 @@ def test_checkin_unknown_habit_404():
     r = client.post("/habits/99999/checkin", json={"day": "2026-09-22"})
     assert r.status_code == 404
 
+
 def test_weekly_summary():
     from datetime import date, timedelta
+
     today = date.today()
     hid = client.post("/habits", json={"name": "Walk"}).json()["id"]
-    for day in (today, today - timedelta(days=6), today - timedelta(days=7), today + timedelta(days=1)):
-        assert client.post(f"/habits/{hid}/checkin", json={"day": day.isoformat()}).status_code == 200
+    for day in (
+        today,
+        today - timedelta(days=6),
+        today - timedelta(days=7),
+        today + timedelta(days=1),
+    ):
+        assert (
+            client.post(
+                f"/habits/{hid}/checkin", json={"day": day.isoformat()}
+            ).status_code
+            == 200
+        )
     assert client.get(f"/habits/{hid}/summary").json() == {"count": 2}
+
 
 def test_summary_unknown():
     assert client.get("/habits/99999/summary").status_code == 404
@@ -40,7 +53,13 @@ def test_summary_unknown():
 
 def test_summary_isolated_by_habit():
     from datetime import date
+
     a = client.post("/habits", json={"name": "Walk"}).json()["id"]
     b = client.post("/habits", json={"name": "Read"}).json()["id"]
-    assert client.post(f"/habits/{b}/checkin", json={"day": date.today().isoformat()}).status_code == 200
+    assert (
+        client.post(
+            f"/habits/{b}/checkin", json={"day": date.today().isoformat()}
+        ).status_code
+        == 200
+    )
     assert client.get(f"/habits/{a}/summary").json() == {"count": 0}
