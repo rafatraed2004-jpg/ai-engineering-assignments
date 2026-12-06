@@ -63,3 +63,22 @@ def test_summary_isolated_by_habit():
         == 200
     )
     assert client.get(f"/habits/{a}/summary").json() == {"count": 0}
+
+
+def test_summary_excludes_malformed_legacy_checkins(tmp_path, monkeypatch):
+    from contextlib import closing
+    from datetime import date, timedelta
+
+    import main
+
+    monkeypatch.setattr(main, "DB_PATH", tmp_path / "habits.db")
+    main.init_db()
+    habit_id = client.post("/habits", json={"name": "Walk"}).json()["id"]
+    day = (date.today() - timedelta(days=1)).isoformat()
+    with closing(main.get_db()) as conn, conn:
+        conn.executemany(
+            "INSERT INTO checkins (habit_id, day) VALUES (?, ?)",
+            [(habit_id, day), (habit_id, day + "T12:00:00")],
+        )
+
+    assert client.get(f"/habits/{habit_id}/summary").json() == {"count": 1}

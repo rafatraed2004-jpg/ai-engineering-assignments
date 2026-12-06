@@ -106,7 +106,10 @@ def weekly_summary(habit_id: int):
         if habit is None:
             raise HTTPException(status_code=404, detail="unknown habit")
         count = conn.execute(
-            "SELECT COUNT(*) FROM checkins WHERE habit_id = ? AND day BETWEEN ? AND ?",
+            """
+            SELECT COUNT(*) FROM checkins
+            WHERE habit_id = ? AND day BETWEEN ? AND ? AND day = date(day, '+0 days')
+            """,
             (habit_id, start.isoformat(), today.isoformat()),
         ).fetchone()[0]
     return {"count": count}
