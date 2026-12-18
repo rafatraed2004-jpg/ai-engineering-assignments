@@ -13,12 +13,12 @@ record a submission in the portal.
 | Week 4 codebase structure | [Link-shortener feature and verification](week4-link-shortener/writeup.md). Six tests passed, including upgrade of an existing SQLite database. |
 | Week 5 MCP | [Writeup and agent tool transcript](week5-mcp/writeup.md). Two unit tests and two live tool calls passed. |
 | Week 6 code review | [Writeup](week6-habit-tracker/writeup.md), [validation PR](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/1), [summary PR](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/2). Codex posted both follow-up reviews on Rafat's behalf. Format and lint passed, along with six validation tests, seven summary tests, and ten tests on the combined branch. |
-| Week 7 defensive security | [Scan comparison and verification](week7-bookstore/writeup.md). The rerun reported zero static findings, the targeted dependency audit was clean, and ten defensive tests passed. The live attack demonstration remains outstanding. |
+| Week 7 defensive security | [Scan comparison and verification](week7-bookstore/writeup.md). The rerun reported zero static findings, the targeted dependency audit was clean, and ten defensive tests passed. The live course example produced the requested marker on the starter and a neutral response on the revised endpoint. |
 | Week 8 orchestration | [Concurrent worktree and critic evidence](week8-recipe-box/writeup.md). The finished coursework integration passed 29 tests. |
 | Week 9 software factory | [Event RSVP implementation and critique](event-rsvp/writeup.md). Seven tests and a headless Chromium walkthrough passed. An authorized Bolt session is needed for the required Bolt export. |
 | Week 10 model gateway | [Local model routing, fallback, and benchmark](week10-gateway/writeup.md). Run instructions and per-request CSV are in the project directory. |
 
-## Continue on December 7
+## Remaining steps
 
 1. **Week 3 Gemini lab.** Sign in to [Google AI Studio](https://aistudio.google.com/apikey)
    and make an authorized Gemini API key available through a secure environment
@@ -30,13 +30,17 @@ record a submission in the portal.
    the course starter prompt. The exported project then needs a run and two
    genuine findings and fixes. The existing RSVP tests cover CRUD, validation,
    persistence, and the last available seat. [Starter prompt](https://github.com/scottyUX/Software-engineering-in-the-age-of-ai/blob/main/assignments/09-software-factory-and-the-future/starter/PROMPT.md)
-3. **Week 6 review.** Both reviews are posted and attributed to Codex. If the
-   instructor requires your personal observations, read the reviews and add
-   what you agree with or would change. [Validation review](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/1#pullrequestreview-6207937846) · [Summary review](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/2#pullrequestreview-6207937929)
-4. **Course submission.** The Gemini brief names Canvas. Since Canvas access
-   is unavailable, confirm the required submission channel with the instructor.
-   The Week 1 course PR remains open. The remaining GitHub work is in
-   [coursework PR #3](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/3).
+3. **Week 6 review.** Both reviews are posted and attributed to Codex. Review both diffs line by line, then add your own comparison and reflection. [Validation review](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/1#pullrequestreview-6207937846) · [Summary review](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/2#pullrequestreview-6207937929)
 
-The Week 7 writeup records the verified defenses and the outstanding live
-attack demonstration. Course portal submissions and grades are unverified.
+## Course pull requests for Weeks 1–8
+
+- [Week 1 · #331](https://github.com/scottyUX/Software-engineering-in-the-age-of-ai/pull/331)
+- [Week 2 · #514](https://github.com/scottyUX/Software-engineering-in-the-age-of-ai/pull/514)
+- [Week 3 prompting · #515](https://github.com/scottyUX/Software-engineering-in-the-age-of-ai/pull/515)
+- [Week 4 · #516](https://github.com/scottyUX/Software-engineering-in-the-age-of-ai/pull/516)
+- [Week 5 · #517](https://github.com/scottyUX/Software-engineering-in-the-age-of-ai/pull/517)
+- [Week 6 draft, awaiting independent review · #519](https://github.com/scottyUX/Software-engineering-in-the-age-of-ai/pull/519)
+- [Week 7 · #520](https://github.com/scottyUX/Software-engineering-in-the-age-of-ai/pull/520)
+- [Week 8 · #518](https://github.com/scottyUX/Software-engineering-in-the-age-of-ai/pull/518)
+
+The separate Gemini CLI exercise is still pending. The course brief asks for its PR link on Canvas. Portal submissions and grades are unverified.
