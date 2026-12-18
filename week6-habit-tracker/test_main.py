@@ -82,3 +82,17 @@ def test_summary_excludes_malformed_legacy_checkins(tmp_path, monkeypatch):
         )
 
     assert client.get(f"/habits/{habit_id}/summary").json() == {"count": 1}
+
+
+def test_summary_counts_two_checkins_on_the_same_day():
+    from datetime import date
+
+    habit = client.post("/habits", json={"name": "Drink water"})
+    assert habit.status_code == 200
+    path = f"/habits/{habit.json()['id']}"
+    today = date.today().isoformat()
+    for _ in range(2):
+        checkin = client.post(f"{path}/checkin", json={"day": today})
+        assert checkin.status_code == 200
+
+    assert client.get(f"{path}/summary").json() == {"count": 2}
