@@ -1,18 +1,34 @@
 # Week 6 — Habit tracker
 
-I used ChatGPT and Codex to work on two features. One checks habit names and dates before saving them. The other counts check-ins for the last seven days. ChatGPT reviewed the diffs, and Codex ran the tests and checked what the first reviews missed.
+I used ChatGPT and Codex to help with the code, review and tests. The two features check what people enter and count their check-ins over the last seven days.
 
-## Checks
+## PR 1 · Names and dates
 
-From the `week6-habit-tracker` directory, run `python -m pip install -r requirements.txt` once. Then run these three commands.
+A name made up of spaces should be rejected. With dates, the app has to check both the format and whether the day exists. The [AI review](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/1#pullrequestreview-6164671176) pointed out that Python accepts `2026-W01-1` even though the app asks for `YYYY-MM-DD`. The app now checks that the date looks the same after Python reads it and converts it back to text.
 
-| Command | What it checks |
+The [follow-up](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/1#pullrequestreview-6207937846) checked a valid leap day. The original six tests still passed when Codex temporarily made the app reject every February 29. The new test checks that the app saves February 29, 2024, and rejects February 29, 2023.
+
+## PR 2 · Weekly count
+
+If someone logs two glasses of water today, the weekly total should go up by two. The [AI review](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/2#pullrequestreview-6164671562) mentioned this and suggested checking that other habits stay separate. The [follow-up](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/2#pullrequestreview-6207937929) found that an old entry with a time attached could increase the count by mistake. The query now checks the date format too.
+
+All seven earlier tests passed when Codex temporarily changed the query to count days. The new test logs the same habit twice on one day and checks that the total is two.
+
+## What the tests showed
+
+The AI spotted cases that were easy to miss. Both temporary mistakes still passed the old tests. Adding a test for each example made the problem easy to reproduce. A review suggestion is more useful when a test shows exactly what would go wrong.
+
+## Checks and results
+
+Run `python -m pip install -r requirements.txt` in `week6-habit-tracker` first.
+
+| Command | Purpose |
 | --- | --- |
-| `python -m black --check .` | Whether the files need formatting |
-| `python -m ruff check .` | Lint problems, such as unused imports |
-| `python -m pytest -q` | What the API returns and what it saves |
+| `python -m black --check .` | Check formatting |
+| `python -m ruff check .` | Find issues such as unused imports |
+| `python -m pytest -q` | Check API responses and saved data |
 
-Black and Ruff passed on both branches and on the combined project. In a temporary copy, Codex added a test containing `assert False`. Pytest reported one failure and 12 passes and exited with code 1. That exit code makes the test step fail. The deliberate failure stayed in the temporary copy.
+Black and Ruff passed. In a separate copy, adding `assert False` gave 1 failure, 12 passes and exit code 1. That stops the build. The submitted tests all passed.
 
 | Change | Code reviewed | New test | Test run |
 | --- | --- | --- | --- |
@@ -20,20 +36,4 @@ Black and Ruff passed on both branches and on the combined project. In a tempora
 | [PR 2 · Weekly summary](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/2/files) | [6368a54](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/commit/6368a5466c7d5ac2d97a61902943d53436c05d33) | [08da9f7](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/commit/08da9f7e69f58edc3eb658ebe26672953d795d2d) | [8 passed](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/actions/runs/50296125462) |
 | Both features | [Combined project](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/tree/f1ed7a8d94bd1d3f02116d9e7ebb30e9e45b8516/week6-habit-tracker) | [f1ed7a8](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/commit/f1ed7a8d94bd1d3f02116d9e7ebb30e9e45b8516) | [12 passed](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/actions/runs/50296133532) |
 
-## PR 1 · Which dates should the app accept?
-
-The [first review](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/1#pullrequestreview-6164671176) caught a detail in Python's date parser. It accepts `2026-W01-1` as a real date. The API asks for `YYYY-MM-DD`, so the code converts the parsed date back to a string and compares it with the input. The week-date test checks the 422 response and the error message.
-
-The [follow-up review](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/1#pullrequestreview-6207937846) also checked a valid leap day. That check was missing from the saved tests. In a temporary copy, Codex made the app reject every February 29. All six existing tests still passed. The new test sends both `2023-02-29` and `2024-02-29`, then reads the check-ins back. Only the 2024 date should appear. This caught the temporary mistake and passed on the actual code.
-
-## PR 2 · What counts as a check-in?
-
-The [first review](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/2#pullrequestreview-6164671562) suggested checking that one habit's entries never affect another habit's total. It also pointed out that two check-ins on the same day should both count. The [follow-up review](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/2#pullrequestreview-6207937929) caught a different problem. An old timestamp could fall inside the date range and inflate the count. The query now checks the date format as well as the habit and the seven-day window.
-
-The earlier tests used separate dates for the entries that counted. Changing the query to count distinct days still passed all seven tests in a temporary copy. The new test logs water twice on the same day and expects a count of two. That gives a different result if someone accidentally changes the feature to count active days.
-
-## What the tests showed
-
-Both temporary mistakes passed the original tests. The AI review raised useful examples, but a comment about a case can easily get lost. Turning each example into a test made it possible to check the advice against a deliberately wrong version. For a change to the counting rule, the result of the two-entry test is stronger evidence than a reviewer saying the query looks right.
-
-The comparisons above describe the AI reviews and test results. The student's independent review is pending.
+*Draft for the student's independent review. The examples above come from the AI reviews and test runs.*
