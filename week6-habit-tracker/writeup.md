@@ -12,6 +12,11 @@ ten tests.
 
 ## Pull requests and reviews
 
+| Feature | Reviewed commit | Changes for manual review |
+| --- | --- | --- |
+| Validation | [5ccec52](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/commit/5ccec525fac2dee1fff9f5a9bb337c6c1954eccf) | [Validation diff](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/1/files) |
+| Weekly summary | [6368a54](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/commit/6368a5466c7d5ac2d97a61902943d53436c05d33) | [Summary diff](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/2/files) |
+
 - [PR 1 — validation](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/1)
   rejects blank names and invalid dates. The posted AI-assisted review noted
   that `date.fromisoformat` accepts some valid representations outside the
@@ -34,5 +39,8 @@ malformed legacy dates, fixed the query, and verified the regression.
 - [Codex follow-up on validation](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/1#pullrequestreview-6207937846)
 - [Codex follow-up on weekly summary](https://github.com/rafatraed2004-jpg/ai-engineering-assignments/pull/2#pullrequestreview-6207937929)
 
-Codex conducted the follow-up reviews on Rafat's behalf. Any required
-student-authored reflection should come from Rafat's own reading.
+## Review evidence
+
+Codex conducted the follow-up reviews. The automated checks covered different questions. Black and Ruff identified formatting and import changes. The initial tests passed even when the weekly count included malformed legacy dates. A reviewer identified the missing case, then a regression test made it reproducible. A passing suite is more informative when the tests cover the examples raised in review.
+
+The student's independent line-by-line observations, comparison with the AI comments and personal reflection are pending.
