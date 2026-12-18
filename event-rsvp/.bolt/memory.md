@@ -30,6 +30,6 @@
 ## Open questions & assumptions
 
 - Assumes single-user/local use; no authentication or multi-user conflict handling.
-- No duplicate-RSVP prevention by email defined — repeat submissions from same email currently allowed.
-- Data file location/backup strategy not addressed beyond the single `data.json` next to code.
+- One reply per event and email. A changed answer replaces the previous one.
+- The default data.json path can be overridden with RSVP_DATA_FILE.
 - Timezone handling for dates assumed local; not clarified.

@@ -79,7 +79,7 @@
   function capacityBadge(event) {
     const full = event.yesCount >= event.capacity;
     return el("span", { class: "badge " + (full ? "badge-full" : "badge-ok") }, [
-      full ? "Event full" : event.yesCount + " / " + event.capacity + " going",
+      event.yesCount + " / " + event.capacity + " going" + (full ? " · Event full" : ""),
     ]);
   }
 
@@ -258,6 +258,7 @@
 
     const rsvpCard = el("div", { class: "form-card" }, [
       el("h2", null, ["RSVP to this event"]),
+      el("p", { class: "section-muted" }, ["Use the same email to change your answer."]),
       full ? el("p", { class: "section-muted" }, ["This event is at capacity, but you can still let the host know you can't make it."]) : null,
       form,
     ]);
@@ -294,7 +295,7 @@
     const title = el("input", { type: "text", id: "ev-title", name: "title", placeholder: "Team Meetup", required: true });
     const description = el("textarea", { id: "ev-desc", name: "description", placeholder: "What is this event about?" });
     const dateTime = el("input", { type: "datetime-local", id: "ev-date", name: "dateTime", required: true });
-    const location = el("input", { type: "text", id: "ev-loc", name: "location", placeholder: "Community Hall, Main St", required: true });
+    const locationInput = el("input", { type: "text", id: "ev-loc", name: "location", placeholder: "Community Hall, Main St", required: true });
     const capacity = el("input", { type: "number", id: "ev-cap", name: "capacity", min: "1", step: "1", placeholder: "40", required: true });
     const formError = el("div", { class: "hidden" });
 
@@ -306,7 +307,7 @@
       el("div", { class: "field" }, [el("label", { for: "ev-date" }, ["Date & time *"]), dateTime]),
       el("div", { class: "field" }, [el("label", { for: "ev-cap" }, ["Capacity * ", el("span", { class: "hint" }, ["max number of yes RSVPs"])]), capacity]),
     ]));
-    form.appendChild(el("div", { class: "field" }, [el("label", { for: "ev-loc" }, ["Location *"]), location]));
+    form.appendChild(el("div", { class: "field" }, [el("label", { for: "ev-loc" }, ["Location *"]), locationInput]));
     form.appendChild(el("div", { class: "form-actions" }, [
       el("button", { class: "btn btn-primary", type: "submit" }, [isEdit ? "Save changes" : "Create event"]),
       el("a", { class: "btn btn-secondary", href: isEdit ? "#/event/" + editId : "#/" }, ["Cancel"]),
@@ -319,7 +320,7 @@
       const clientErrors = [];
       if (!title.value.trim()) clientErrors.push("Title is required.");
       if (!dateTime.value) clientErrors.push("Date and time are required.");
-      if (!location.value.trim()) clientErrors.push("Location is required.");
+      if (!locationInput.value.trim()) clientErrors.push("Location is required.");
       if (!capacity.value || Number(capacity.value) < 1 || !Number.isInteger(Number(capacity.value))) {
         clientErrors.push("Capacity must be a whole number of at least 1.");
       }
@@ -335,7 +336,7 @@
         title: title.value.trim(),
         description: description.value.trim(),
         dateTime: dateTime.value,
-        location: location.value.trim(),
+        location: locationInput.value.trim(),
         capacity: Number(capacity.value),
       };
 
@@ -370,7 +371,7 @@
             dateTime.value = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) +
               "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
           }
-          location.value = ev.location;
+          locationInput.value = ev.location;
           capacity.value = ev.capacity;
         })
         .catch((err) => {
