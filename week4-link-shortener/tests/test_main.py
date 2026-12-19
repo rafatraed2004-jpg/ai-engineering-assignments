@@ -1,5 +1,10 @@
+import sqlite3
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+
 from fastapi.testclient import TestClient
 
+import main
 from main import app
 
 client = TestClient(app)
@@ -34,3 +39,23 @@ def test_click_counter():
 
 def test_stats_unknown():
     assert client.get("/stats/not-a-real-code").status_code == 404
+
+
+def test_existing_links_survive_concurrent_initialization(tmp_path, monkeypatch):
+    path = tmp_path / "old-links.db"
+    with closing(sqlite3.connect(path)) as conn, conn:
+        conn.executescript(
+            "CREATE TABLE links (id INTEGER PRIMARY KEY, code TEXT UNIQUE, url TEXT NOT NULL);"
+            "INSERT INTO links VALUES (1, 'old', 'https://example.org');"
+        )
+    monkeypatch.setattr(main, "DB_PATH", path)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first = pool.submit(main.init_db)
+        second = pool.submit(main.init_db)
+        first.result()
+        second.result()
+
+    assert client.get("/stats/old").json() == {"url": "https://example.org", "clicks": 0}
+    client.get("/old", follow_redirects=False)
+    assert client.get("/stats/old").json() == {"url": "https://example.org", "clicks": 1}

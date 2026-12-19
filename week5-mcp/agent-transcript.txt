@@ -1,0 +1,7 @@
+Model: qwen2.5-coder-1.5b
+User: List countries whose name contains Germ. Search for Germ.
+Agent tool call: search_countries {"query": "Germ"}
+MCP result: {"result": [{"name": "Germany", "capital": "Berlin", "region": "Europe", "subregion": "Western Europe"}]}
+User: Get country details for Germany: currencies, languages, and borders.
+Agent tool call: get_country_details {"name": "Germany"}
+MCP result: {"name": "Germany", "currencies": {"EUR": {"name": "Euro", "symbol": "€"}}, "languages": {"deu": "German"}, "borders": ["AUT", "BEL", "CZE", "DNK", "FRA", "LUX", "NLD", "POL", "CHE"], "flag_url": "https://raw.githubusercontent.com/mledoze/countries/master/data/deu.svg"}

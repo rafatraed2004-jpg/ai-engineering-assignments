@@ -32,11 +32,13 @@ def get_db() -> sqlite3.Connection:
 
 def init_db() -> None:
     with closing(get_db()) as conn:
+        conn.execute("BEGIN IMMEDIATE")
         conn.execute(
             """CREATE TABLE IF NOT EXISTS links (
                 id   INTEGER PRIMARY KEY AUTOINCREMENT,
                 code TEXT UNIQUE,
-                url  TEXT NOT NULL
+                url  TEXT NOT NULL,
+                clicks INTEGER NOT NULL DEFAULT 0
             )"""
         )
         columns = {row[1] for row in conn.execute("PRAGMA table_info(links)")}

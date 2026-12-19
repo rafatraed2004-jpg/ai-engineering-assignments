@@ -3,3 +3,5 @@ PASS: new quote differs
 PASS: add favorite
 PASS: remove favorite
 PASS: favorite persists across simulated reload
+PASS: duplicate and invalid saved IDs are ignored
+PASS: corrupt data and write errors allow session favorites
